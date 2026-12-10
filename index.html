@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>밤톨의 꿀템창고</title>
+  <style>
+    :root {
+      --bg: #FFFBF5;
+      --surface: #FFFFFF;
+      --surface-soft: #F7EFE4;
+      --ink: #241A13;
+      --muted: #7A6758;
+      --accent: #C46D2D;
+      --accent-strong: #A8551B;
+      --accent-soft: #FDECE0;
+      --line: rgba(36, 26, 19, 0.09);
+      --shadow: 0 10px 28px rgba(68, 40, 16, 0.08);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17120E;
+        --surface: #221B16;
+        --surface-soft: #2D241E;
+        --ink: #F8EFE7;
+        --muted: #B6A395;
+        --accent: #E28743;
+        --accent-strong: #F29C58;
+        --accent-soft: rgba(226, 135, 67, 0.16);
+        --line: rgba(255, 240, 225, 0.1);
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(226, 135, 67, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(244, 196, 140, 0.16), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-soft);
+      box-shadow: 0 6px 16px rgba(196, 109, 45, 0.18);
+    }
+
+    .title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .handle {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .social-btn:active { transform: scale(0.97); }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .section-head {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .section-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 620px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ep-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .cat-badge {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-foot {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .buy-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--ink);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 14px 12px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="avatar" src="avatar.png" alt="밤톨의 꿀템창고" />
+      <div>
+        <h1 class="title">밤톨의 꿀템창고</h1>
+        <div class="handle">@bamtol_picks</div>
+      </div>
+      <p class="tagline">영상에서 소개한 쿠팡 꿀템을 한눈에 모아봤어요.<br />필요한 제품만 빠르게 찾아 바로 확인해 보세요!</p>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.youtube.com/@bamtol_picks" target="_blank" rel="noopener">▶ 유튜브 쇼츠</a>
+        <a class="social-btn" href="https://www.instagram.com/bamtol_picks/" target="_blank" rel="noopener">📷 인스타그램</a>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="제품명, 키워드로 검색 (예: 간식, 야식)" />
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="전체">전체</button>
+        <button class="chip" data-cat="간식·야식">간식·야식</button>
+        <button class="chip" data-cat="생활·살림">생활·살림</button>
+        <button class="chip" data-cat="신박템">신박템</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">영상 속 꿀템 모음</h2>
+      <span class="section-count" id="countLabel">0개</span>
+    </div>
+
+    <section class="grid" id="grid"></section>
+
+    <footer class="footer">
+      가격과 품절 여부는 쿠팡 판매처 상황에 따라 달라질 수 있어요.<br />
+      ※ 이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </footer>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      {
+        ep: "EP.01 야식 3종",
+        category: "간식·야식",
+        name: "멕시카나 매콤달콤 닭강정 (냉동) 500g",
+        note: "에어프라이어 10분 · 후기 28,165개 · 최고 85%",
+        price: "8,990원",
+        image: "img/chicken.jpg",
+        url: "https://link.coupang.com/a/jmFitKyerY"
+      },
+      {
+        ep: "EP.01 야식 3종",
+        category: "간식·야식",
+        name: "미미네 오리지널 국물떡볶이 (밀떡) 570g × 2개",
+        note: "홍대 떡볶이집 그 맛 · 후기 63,054개",
+        price: "11,400원",
+        image: "img/tteok.jpg",
+        url: "https://link.coupang.com/a/jmFjSTcBkO"
+      },
+      {
+        ep: "EP.01 야식 3종",
+        category: "간식·야식",
+        name: "꿀이구마 찹쌀 약과 1.2kg",
+        note: "한 달 8,000명+ 구매 · 맛 만족도 84%",
+        price: "12,900원",
+        image: "img/yakgwa.jpg",
+        url: "https://link.coupang.com/a/jmFgFMraDc"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const countLabel = document.getElementById("countLabel");
+    const searchInput = document.getElementById("searchInput");
+    const chips = document.getElementById("chips");
+    let activeCat = "전체";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCat === "전체" || p.category === activeCat;
+        const matchQ =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.note.toLowerCase().includes(q) ||
+          p.ep.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      countLabel.textContent = filtered.length + "개";
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const box = document.createElement("div");
+        box.className = "empty";
+        const strong = document.createElement("strong");
+        strong.textContent = PRODUCTS.length === 0
+          ? "첫 번째 간식·야식 꿀템 3종을 채우는 중이에요!"
+          : "조건에 맞는 제품이 없어요.";
+        const p = document.createElement("p");
+        p.textContent = PRODUCTS.length === 0
+          ? "EP.01 영상이 준비되면 여기에 바로 카드가 올라옵니다."
+          : "다른 키워드나 카테고리로 찾아보세요.";
+        box.appendChild(strong);
+        box.appendChild(p);
+        grid.appendChild(box);
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.className = "thumb";
+        img.src = p.image;
+        img.alt = p.name;
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const badges = document.createElement("div");
+        badges.className = "badge-row";
+
+        const ep = document.createElement("span");
+        ep.className = "ep-badge";
+        ep.textContent = p.ep;
+
+        const cat = document.createElement("span");
+        cat.className = "cat-badge";
+        cat.textContent = p.category;
+
+        badges.appendChild(ep);
+        badges.appendChild(cat);
+
+        const title = document.createElement("div");
+        title.className = "item-name";
+        title.textContent = p.name;
+
+        const note = document.createElement("div");
+        note.className = "item-note";
+        note.textContent = p.note;
+
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = p.price;
+
+        const link = document.createElement("a");
+        link.className = "buy-btn";
+        link.href = p.url;
+        link.rel = "noopener";
+        link.textContent = "쿠팡 보기";
+
+        foot.appendChild(price);
+        foot.appendChild(link);
+
+        body.appendChild(badges);
+        body.appendChild(title);
+        body.appendChild(note);
+        body.appendChild(foot);
+
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    chips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
