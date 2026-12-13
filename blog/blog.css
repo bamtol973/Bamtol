@@ -40,6 +40,7 @@ body {
     var(--bg);
   color: var(--ink);
   line-height: 1.62;
+  text-align: left;
   min-height: 100vh;
   padding: 16px 16px calc(40px + env(safe-area-inset-bottom));
   word-break: keep-all;
@@ -142,9 +143,59 @@ a { color: var(--accent-strong); }
 
 .blog-desc {
   margin-top: 10px;
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 600px;
+}
+
+.blog-desc strong { color: var(--ink); font-weight: 800; }
+
+.blog-contact {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.blog-contact a {
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+
+/* ── 카테고리 ── */
+.cat-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+
+.cat-row::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cat-pill.is-active {
+  background: var(--accent);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cat-pill.is-active { color: #1A1208; }
 }
 
 /* ── 글 목록 ── */
