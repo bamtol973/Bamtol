@@ -550,6 +550,77 @@ a { color: var(--accent-strong); }
   font-weight: 800;
 }
 
+/* ── 본문 대표 이미지 ── */
+.post-figure {
+  margin: 6px 0 22px;
+}
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.post-figure figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ── FAQ ── */
+.article-body .faq {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+.article-body .faq details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 16px;
+}
+
+.article-body .faq summary {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.article-body .faq summary::-webkit-details-marker { display: none; }
+
+.article-body .faq summary::before {
+  content: "Q";
+  flex: none;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.article-body .faq details[open] summary { border-bottom: 1px solid var(--line); }
+
+.article-body .faq .a {
+  padding: 12px 0 15px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.article-body .faq .a::before {
+  content: "A";
+  margin-right: 8px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
 .affiliate-note {
   margin: 0 0 4px;
   font-size: 11.5px;
