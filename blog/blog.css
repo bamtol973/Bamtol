@@ -499,6 +499,8 @@ a { color: var(--accent-strong); }
 
 .timeline tbody tr:last-child td { border-bottom: 0; }
 
+.timeline--wide { min-width: 640px; }
+
 .timeline td.when {
   font-family: "JetBrains Mono", Pretendard, monospace;
   font-weight: 700;
