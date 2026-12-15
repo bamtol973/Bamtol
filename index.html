@@ -91,7 +91,9 @@
     .nav-links { display: flex; align-items: center; gap: 4px; }
 
     .nav-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
       padding: 7px 13px;
       border-radius: 999px;
       font-size: 13px;
@@ -161,6 +163,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 40px;
       padding: 8px 14px;
       border-radius: 999px;
       background: var(--surface-soft);
@@ -200,6 +203,7 @@
 
     .search-box input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .search-icon {
@@ -223,6 +227,9 @@
 
     .chip {
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
@@ -232,6 +239,15 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    /* 키보드·스위치 컨트롤에서도 현재 위치가 보이게 (Notion DESIGN.md의 40~44px 터치 타깃·포커스 규칙) */
+    .nav-link:focus-visible,
+    .social-btn:focus-visible,
+    .chip:focus-visible,
+    .buy-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .chip.active {
@@ -357,6 +373,10 @@
     }
 
     .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
       padding: 8px 14px;
       border-radius: 10px;
       background: var(--accent);
