@@ -501,6 +501,8 @@ a { color: var(--accent-strong); }
 
 .timeline--wide { min-width: 640px; }
 
+.nowrap { white-space: nowrap; }
+
 .timeline td.when {
   font-family: "JetBrains Mono", Pretendard, monospace;
   font-weight: 700;
